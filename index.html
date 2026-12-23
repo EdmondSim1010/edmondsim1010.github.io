@@ -4,219 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edmond Sim</title>
-<meta name="description" content="Edmond Sim studies physics in Melbourne. Two essays, some simulations you can play with, a trombone, photos and a CV.">
+<meta name="description" content="Physics student at the University of Melbourne. Essays, projects and a CV.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Edmond Sim">
-<meta property="og:description" content="Two essays, some simulations you can play with, a trombone, photos and a CV.">
+<meta property="og:description" content="Physics student at the University of Melbourne. Essays, projects and a CV.">
 <meta property="og:image" content="https://edmondsim1010.github.io/img/card.jpg">
 <meta property="og:url" content="https://edmondsim1010.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#b3122e">
+<meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="favicon.ico">
-<link rel="preload" href="fonts/gravitas-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#essays">Skip to the essays</a>
-
-<header class="hero">
-  <canvas id="scope" role="img" aria-label="A working kaleidoscope: coloured glass reflected between two mirrors. Drag to turn it."></canvas>
-  <div class="wedge"></div>
-  <svg class="mirrors wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M64 50 34 0h1.5zM64 50 34 100h1.5z"/><path fill="#2a0612" d="M64 50 33.6 0h.5zM64 50 33.6 100h.5z"/></svg>
-  <svg class="mirrors tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M50 34 0 56v-1.1zM50 34 100 56v-1.1z"/></svg>
-  <div class="plate">
-    <nav aria-label="Main">
-      <a href="#essays">Essays</a> <a href="#projects">Projects</a> <a href="#talk">Talk</a> <a href="#teaching">Teaching</a> <a href="#trombone">Trombone</a> <a href="#photos">Photos</a> <a href="cv.pdf">CV</a>
-    </nav>
-    <div class="id">
-      <h1 class="name">Edmond<br>Sim</h1>
-      <p class="who">I study physics at the University of Melbourne. I also tutor, write the odd essay, and play the trombone.</p>
-    </div>
-    <p class="tip">This is a working kaleidoscope, with real (simulated) glass tumbling about in it. Drag it to turn the tube.</p>
-  </div>
-</header>
-
-<div class="bench">
-  <div>
-    <label for="angle"><span>Angle between the mirrors: <span id="deg">45</span>°</span> <output id="verdict" for="angle"></output></label>
-    <input type="range" id="angle" min="15" max="90" step="0.5" value="45">
-  </div>
-  <div class="row" role="group" aria-label="What to look at">
-    <button data-look="" aria-pressed="true">Glass</button><button data-look="siena" aria-pressed="false">Siena</button><button data-look="florence" aria-pressed="false">Florence</button><button data-look="rome" aria-pressed="false">Rome</button><button data-look="paris" aria-pressed="false">Paris</button>
-  </div>
-  <div class="row"><button id="out" aria-pressed="false">Take the mirrors out</button></div>
-</div>
-
+<a class="skip" href="#essays">Skip to essays</a>
 <main>
-<section id="essays" aria-label="Essays">
-  <article class="essay" style="--bg:#ff9d5c">
-    <figure><img src="img/looking-glass-eric-wang.jpg" width="2200" height="1480" alt="Painting of a figure in a white shirt seen from behind, facing a triangle of mirrors in which one enormous eye is reflected over and over in green, red and violet."></figure>
-    <div class="words">
-      <h2><a href="essays/through-the-looking-glass.html">Through the Looking-Glass</a></h2>
-      <p>A Scottish physicist invents the kaleidoscope, fails to make any money from it, and leaves behind a rather good model of how we see. Locke worried about the glass. Kant worried about the mirrors. Then physics melted one and bent the other.</p>
-      <a class="button" href="essays/through-the-looking-glass.html">Read the essay</a>
-      <p class="small">About 15 minutes. First published in <a href="https://www.omniscimag.com/issue-11-1/placeholder-3">OmniSci Magazine, issue 11</a>, October 2026. Illustration by Eric Wang.</p>
-    </div>
+
+<section class="sky">
+  <header class="pad"><nav aria-label="Main"><a href="#essays">Essays</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+  <div class="field"><canvas id="vacuum" role="img" aria-label="A slowly turning picture of the gluon field in a vacuum: orange and blue lumps, drawn in contour lines, that form and dissolve"></canvas></div>
+  <div class="lead"><h1>Edmond Sim</h1><p>I study physics at the University of Melbourne, with some law on the side (people are usually rather confused by this, which is fun to explain).</p></div>
+  <p class="cap">This is empty space. In quantum chromodynamics even a perfect vacuum is full of gluon fields, and this is a <a href="https://github.com/EdmondSim1010/edmondsim1010.github.io/tree/main/lattice">lattice calculation</a> of about 3 femtometres of it (a proton is just under 2 across). Orange twists one way and blue the other.<span data-for="vacuum" hidden> Drag to turn it, or <button type="button">pause it</button>.</span></p>
+</section>
+
+<section id="essays">
+  <div class="hd pad"><h2>Essays</h2><p class="soft">Both were published in <em>OmniSci</em>, the University of Melbourne’s science magazine, with illustrations by Eric Wang.</p></div>
+  <article class="e">
+    <img src="img/looking-glass-eric-wang.jpg" width="2200" height="1480" alt="Eric Wang’s illustration for Through the Looking-Glass: a figure facing a triangle of mirrors in which one eye is reflected over and over">
+    <div><h3><a href="essays/through-the-looking-glass.html">Through the Looking-Glass</a></h3>
+    <p>David Brewster invented the kaleidoscope, patented it, and was copied almost immediately. I borrow it to ask how much of what we see belongs to the world, and how much belongs to the glass.</p>
+    <span>Issue 11, October 2026. About 15 minutes.</span></div>
   </article>
-  <article class="essay flip" style="--bg:#f6dfb8;--ink:#0f1830;--ruby:#b8492f">
-    <figure><img src="img/contingent-realities-eric-wang.jpg" width="1100" height="740" loading="lazy" alt="Painting of a row of dominoes falling from past to future across a blackboard covered in notes on relativity, Schrödinger and Feynman."></figure>
-    <div class="words">
-      <h2><a href="essays/contingent-realities.html">Contingent Realities: the (Ph)ailure of a (Ph)act</a></h2>
-      <p>What is a fact? It seemed like an easy question to start with. Featuring Protagoras, Laplace’s demon, a spinning coin, and a man named Albert having a bad day on a Deutsche Bahn train.</p>
-      <a class="button" href="essays/contingent-realities.html">Read the essay</a>
-      <p class="small">About 9 minutes. First published in <a href="https://www.omniscimag.com/issue-10/contingent-realities---the-(ph)ailure-of-a-(ph)act">OmniSci Magazine, issue 10</a>, June 2026. Illustration by Eric Wang.</p>
-    </div>
+  <article class="e">
+    <img src="img/contingent-realities-eric-wang.jpg" width="1100" height="740" alt="Eric Wang’s illustration for Contingent Realities: a row of dominoes falling from past to future across a blackboard" loading="lazy">
+    <div><h3><a href="essays/contingent-realities.html">Contingent Realities: the (Ph)ailure of a (Ph)act</a></h3>
+    <p>Protagoras thought that what is true for you is true for you. Plato did not, and for a few thousand years physics took Plato’s side. Then came quantum mechanics...</p>
+    <span>Issue 10, June 2026. About 9 minutes.</span></div>
   </article>
 </section>
 
-<section class="sim gravity" id="projects">
-  <canvas role="img" aria-label="Live N-body gravity simulation"></canvas>
-  <div class="words">
-    <h2>N-body gravity</h2>
-    <p>This started in Year 12 as a Sun, Earth and Mars model, because I wanted to get past what the syllabus covered, and it grew from there. The original is written in MATLAB. These are the same three integrators, running in your browser.</p>
-    <p>Drag anywhere on the picture to fling in another star. It rarely goes well for the others.</p>
-    <div class="row" role="group" aria-label="Scenario"><button data-scene="eight">Three bodies</button><button data-scene="sun">Sun, Earth, Mars</button><button data-scene="binary">Binary star</button><button data-scene="galaxy">Galaxy</button></div>
-    <div class="row" role="group" aria-label="Integrator"><button data-method="euler">Euler</button><button data-method="verlet">Velocity Verlet</button><button data-method="rk4">Runge-Kutta 4</button></div>
-    <div class="row"><button data-stop>Pause</button><button data-again>Start again</button></div>
-    <p data-say></p>
-    <p><a href="https://github.com/EdmondSim1010/nbody-simulator">The MATLAB code is on GitHub</a></p>
+<section id="projects">
+  <div class="hd pad"><h2>Projects</h2></div>
+  <div class="nb" id="nbody">
+    <canvas id="stars" role="img" aria-label="Several hundred copies of the same three-star system, drawn as fine lines that start together and then scatter"></canvas>
+    <div class="pr"><h3>N-body simulator</h3>
+    <p>I started this in Year 12 with the Sun, Earth and Mars, because I wanted to get past what the syllabus covered. It now does binary stars and small galaxies as well.</p>
+    <p>The picture is three stars at the corners of a <span class="nw">3-4-5</span> triangle, let go from rest (Burrau’s problem, from 1913). There are several hundred copies, each started about a thousandth of a unit out of place. At first you cannot tell them apart.</p>
+    <p class="soft" data-for="stars" hidden>Drag a star to start again from somewhere else, or <button type="button">pause it</button>.</p>
+    <p><a href="https://github.com/EdmondSim1010/nbody-simulator">MATLAB code on GitHub</a></p></div>
   </div>
-</section>
-
-<section class="sim bessel" id="pendulum">
-  <canvas role="img" aria-label="Live simulation of a pendulum on a string that changes length, with a graph of its angle"></canvas>
-  <div class="words">
-    <h2>The lengthening pendulum</h2>
-    <p>Let the string out at a steady rate and an ordinary pendulum turns into Bessel’s equation. I solved this one in Python first. The red line is the full simulation. The dots are the Bessel solution, which assumes small swings - and this is not a small swing, so you can watch the two drift apart.</p>
-    <label for="rate"><span>Winch speed</span> <output for="rate"></output></label>
-    <input type="range" id="rate" min="0.05" max="0.6" step="0.01" value="0.18">
-    <div class="row"><button data-stop>Pause</button><button data-again>Start again</button></div>
-  </div>
-</section>
-
-<section class="band notch talk" id="talk" style="--from:var(--amber);--apex:74%">
-  <div>
-    <h2>Maudlin’s trilemma</h2>
-    <p style="margin-top:1.1em">I gave a seminar on this to the Physics Student Society in September 2026. Here are three claims about quantum mechanics. Each sounds reasonable, and they cannot all be true.</p>
-    <div class="claims">
-      <button data-drop aria-pressed="false" style="--c:#ff4058"><i></i>The wave function is the whole story</button>
-      <button data-drop aria-pressed="false" style="--c:#ffb51f"><i></i>It always obeys Schrödinger’s equation</button>
-      <button data-drop aria-pressed="false" style="--c:#3f6bff"><i></i>Measurements have one definite outcome</button>
+  <div class="pn pad" id="pendulum">
+    <canvas id="swing" role="img" aria-label="A pendulum on a string that slowly gets longer, with the full solution in orange and the Bessel solution in blue"></canvas>
+    <div>
+      <div class="pr"><h3>Variable-length pendulum</h3>
+      <p>Let the string out at a steady rate and, for small swings, an ordinary pendulum turns into Bessel’s equation, so you can solve it exactly. I did this one in Python first.</p>
+      <p>Orange is the full simulation and blue is the Bessel solution. This is not a small swing, so the two drift apart.<span data-for="swing" hidden> <button type="button">Pause it</button></span></p></div>
+      <div class="pr"><h3><a href="https://tutoring-dashboard-frontend.vercel.app/">Tutoring dashboard</a></h3>
+      <p>It shows how each student is going, topic by topic, and makes them a worksheet as a PDF. Written in React and Flask.</p></div>
     </div>
-    <p data-say aria-live="polite">Take one out, and what is left makes sense again. Every interpretation of quantum mechanics is a decision about which one to give up.</p>
   </div>
-  <svg role="img" aria-label="An impossible triangle made of three bars, one for each claim"></svg>
 </section>
 
-<section class="band notch desk" id="teaching" style="--from:var(--white);--apex:28%">
-  <h2>Teaching, and smaller things</h2>
-  <div class="teach">
-    <p>I am head tutor at Aurum Academy, mark exams and write mechanics booklets for Fathoming Physics, and have tutored on my own since 2023. Most of what I make ends up in LaTeX, diagrams and all.</p>
-    <p>The dashboard exists because a spreadsheet of who-knows-what stopped being enough. It keeps track of which topics each student has got the hang of: Flask on the back, React and TypeScript on the front.</p>
-    <p><a href="https://tutoring-dashboard-frontend.vercel.app/">Try the dashboard</a>, or read the code for the <a href="https://github.com/EdmondSim1010/tutoring-dashboard-frontend">front</a> and <a href="https://github.com/EdmondSim1010/tutoring-dashboard-backend">back</a> ends.</p>
-  </div>
-  <figure class="shot"><img src="img/tutoring-dashboard.png" width="1200" height="711" loading="lazy" alt="The tutoring dashboard, showing progress bars for two made-up students, Alice and Bob"><figcaption class="small">Alice has projectile motion sorted. Bob and quadratics are not on speaking terms.</figcaption></figure>
-  <article><h3>Lab write-ups</h3><p>Radiation detection, RC and RLC circuits, and electron spin resonance. Curve fitting, error bars, and a lot of Python.</p></article>
-  <article><h3>Kaggle</h3><p>Whichever dataset is interesting that month. Mostly cleaning, and seeing how far a sensible model gets. <a href="https://www.kaggle.com/edmondsim">My profile</a>.</p></article>
-  <article><h3>2D acoustic ray tracer</h3><p>Early days. The <a href="https://github.com/EdmondSim1010/2d-acoustic-ray-tracer">repository</a> exists. The code mostly does not.</p></article>
-</section>
-
-<section class="band notch brass" id="trombone" style="--from:var(--rose);--apex:62%">
-  <div class="top">
+<section id="about">
+  <figure class="snow"><img src="img/snow.jpg" width="2000" height="1500" alt="Edmond in front of a snow-covered village in a mountain valley" loading="lazy"><figcaption>Shirakawa-go, Japan.</figcaption></figure>
+  <div class="two pad">
+    <figure><img src="img/reading.jpg" width="1200" height="1600" alt="Edmond reading the Melbourne University Law Review on a sofa, glass in hand" loading="lazy"><figcaption>Kierkegaard, the Melbourne University Law Review, and some Ardbeg.</figcaption></figure>
+    <div><h2>Teaching</h2>
+    <p>I have been tutoring since 2023. I am head tutor at Aurum Academy, where I teach maths and physics to HSC students, and I mark papers and write mechanics booklets for Fathoming Physics.</p>
+    <p>In September I also gave a seminar on the quantum measurement problem to the Physics Student Society.</p>
+    <p>In January I start a four-week summer project with the School of Mathematics and Statistics.</p>
     <h2>Trombone</h2>
-    <p>I was principal trombone in my school orchestra, am somewhere on the recording of Nick Vines’s <em>Knights of Wybornia</em>, and now play mostly for myself. Have a go: drag the slide in and out, and move up and down for higher and lower notes. (It sounds like a trombone about as much as it looks like one.)</p>
+    <p>I play the trombone. This is Larsson’s <em>Concertino</em>, with piano.</p>
+    <a class="v" href="https://www.youtube.com/watch?v=g1xq_1O3bJY"><img src="img/larsson.jpg" width="1280" height="720" alt="Watch the Larsson Concertino on YouTube" loading="lazy"></a></div>
   </div>
-  <svg viewBox="0 0 1200 430" role="img" aria-label="A trombone you can play by dragging its slide">
-    <defs>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".45" stop-color="#ffbf2b"/><stop offset="1" stop-color="#c46a00"/></linearGradient>
-      <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e38a00"/><stop offset=".3" stop-color="#ffe082"/><stop offset=".55" stop-color="#ffb51f"/><stop offset="1" stop-color="#a94f00"/></linearGradient>
-      <linearGradient id="nickel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fb3bd"/></linearGradient>
-    </defs>
-    <g id="waves"><path d="M745 105q26 45 0 100"/><path d="M780 82q38 68 0 146"/><path d="M815 60q50 92 0 190"/></g>
-    <g stroke="#2a0612" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      <g fill="none">
-        <path stroke-width="31" d="M262 352H142a98 98 0 0 1 0-197h210"/><path stroke="url(#gold)" stroke-width="23" d="M262 352H142a98 98 0 0 1 0-197h210"/><path stroke="#ffbf2b" stroke-width="23" d="M262 352H142a98 98 0 0 1 0-197h210"/><path stroke="#ffeeb0" stroke-width="5" d="M250 346H142a92 92 0 0 1 0-185h200" />
-        <path stroke-width="14" d="M196 168v170"/><path stroke="#ffd66b" stroke-width="7" d="M196 168v170"/>
-      </g>
-      <path fill="url(#nickel)" d="M250 279h420v16H250zM250 344h420v16H250z"/>
-      <path fill="url(#nickel)" d="M250 276h-36l-10 5h-30l-14-12v36l14-12h30l10 5h36z"/>
-      <path fill="url(#gold)" d="M244 270h20v98h-20z"/>
-      <path fill="url(#bell)" d="M340 143c130 0 215-6 282-40 38-20 58-42 72-72v248c-14-30-34-52-72-72-67-34-152-40-282-40z"/>
-      <ellipse cx="694" cy="155" rx="17" ry="124" fill="#8a3d00"/><ellipse cx="699" cy="155" rx="10" ry="106" fill="#4a1700" stroke="none"/>
-      <path fill="none" stroke="#fff3c4" stroke-width="5" d="M360 149c120-1 190-8 250-34"/>
-      <path fill="url(#gold)" d="M330 137h20v36h-20z"/>
-      <g id="slide">
-        <path fill="none" stroke-width="29" d="M352 287h490a33 33 0 0 1 0 65H352"/><path fill="none" stroke="#ffbf2b" stroke-width="21" d="M352 287h490a33 33 0 0 1 0 65H352"/><path fill="none" stroke="#ffeeb0" stroke-width="5" d="M356 282h486a38 38 0 0 1 30 14"/>
-        <path fill="url(#gold)" d="M344 271h16v97h-16zM392 273h13v93h-13z"/><path fill="url(#gold)" d="M842 366h13v14h-13z"/><circle cx="878" cy="320" r="9" fill="#ffe9a0"/>
-      </g>
-    </g>
-  </svg>
-  <p data-say aria-live="polite">B flat, in first position</p>
-  <div class="panel">
-    <div><label for="t-slide">Slide</label><input type="range" id="t-slide" min="1" max="7" step="0.02" value="1"></div>
-    <div><label for="t-lip">Lips</label><input type="range" id="t-lip" min="0" max="5" step="1" value="2"></div>
-    <button id="t-blow">Hold to play</button>
+  <div class="pair pad">
+    <figure><img src="img/floor.jpg" width="2000" height="1500" alt="Edmond on the floor beside pages of handwritten proofs" loading="lazy"><figcaption>Real Analysis: proof after proof.</figcaption></figure>
+    <figure><img src="img/mirror.jpg" width="1500" height="1125" alt="Edmond reflected in the mirror behind a row of bottles" loading="lazy"><figcaption>In the mirror behind a bar.</figcaption></figure>
   </div>
-</section>
-
-<figure class="pano"><img src="img/mid-sentence.jpg" width="2400" height="600" loading="lazy" alt="Edmond in a suit and red paisley tie, mid-sentence, framed by the blurred backs of two people listening"></figure>
-
-<section class="band about" id="photos">
-  <img src="img/portrait.jpg" width="1000" height="1316" loading="lazy" alt="Edmond in a dark suit and red paisley tie, smiling at someone out of frame">
-  <div>
-    <h2>Mostly <span>mid-sentence</span></h2>
-    <p>I am in the middle of a Bachelor of Science in physics, due to finish in 2027. Before that I was at Sydney Grammar.</p>
-    <p>The part of physics I keep coming back to is the part where it stops being obvious what the equations are about, which explains both of the essays and the seminar. In 2025 I was the student representative on the committee that looks after the science degree, which taught me a lot about committees.</p>
-    <p>I speak English, French and some Cantonese. When there is time I play the piano and the trombone, in descending order of consideration for the neighbours.</p>
-  </div>
-</section>
-
-<section class="pics" aria-label="Photos">
-  <figure class="p1"><img src="img/luxembourg.jpg" width="1800" height="1350" loading="lazy" alt="Edmond sitting on the edge of the pond in the Jardin du Luxembourg, with the palace behind"><figcaption>Jardin du Luxembourg, Paris. <button data-tube="paris">See it in the kaleidoscope</button></figcaption></figure>
-  <figure class="p2"><img src="img/fairy-floss.jpg" width="646" height="640" loading="lazy" alt="Edmond in pink light behind a large cloud of fairy floss" style="object-position:35% 50%"><figcaption>Fairy floss, taken seriously.</figcaption></figure>
-  <figure class="p3"><img src="img/bistro.jpg" width="1200" height="1320" loading="lazy" alt="Edmond at a bistro table with duck and potatoes"><figcaption>Conducting fieldwork.</figcaption></figure>
-  <figure class="p4"><img src="img/siena.jpg" width="1800" height="1350" loading="lazy" alt="The rooftops of Siena from a tower, under a low sun"><figcaption>Siena from the top of the tower. <button data-tube="siena">See it in the kaleidoscope</button></figcaption></figure>
-  <figure class="p5"><img src="img/trevi.jpg" width="1500" height="1125" loading="lazy" alt="Edmond looking away from the Trevi Fountain"><figcaption>The Trevi Fountain, and someone pretending not to notice it. <button data-tube="rome">See it in the kaleidoscope</button></figcaption></figure>
-  <figure class="p6"><img src="img/physique.jpg" width="1500" height="1125" loading="lazy" alt="Edmond outside a building in Paris marked Laboratoires de Physique" style="object-position:88% 50%"><figcaption>Laboratoires de Physique, Paris. A coincidence, mostly.</figcaption></figure>
 </section>
 </main>
 
-<footer class="band notch end" id="contact" style="--from:var(--white);--apex:40%">
-  <div>
-    <h2>The formal version</h2>
-    <p>My CV has the dates, the marks and the rest of it. If it is out of date by the time you read this, email me and I will be suitably embarrassed.</p>
-    <a class="button" href="cv.pdf">Open the CV (PDF)</a>
-  </div>
-  <ul>
-    <li><a href="mailto:edmond.sim1010@gmail.com">edmond.sim1010@gmail.com</a></li>
-    <li><a href="https://github.com/EdmondSim1010">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/edmond-sim-3a7481189">LinkedIn</a></li>
-    <li><a href="https://www.kaggle.com/edmondsim">Kaggle</a></li>
-  </ul>
-  <p class="small">The headings are set in a fat face, the style that was all over London posters when Brewster took out his patent in 1817. The rest is STIX Two, which was made for physics papers. No trackers and no cookies. Portraits from April 2026 by the college photographers.</p>
-</footer>
+<footer id="contact" class="pad"><h2>Email is the best way to reach me.</h2><a href="mailto:edmond.sim1010@gmail.com">edmond.sim1010@gmail.com</a><a href="https://github.com/EdmondSim1010">GitHub</a><a href="https://linkedin.com/in/edmond-sim-3a7481189">LinkedIn</a><a href="cv.pdf">CV</a></footer>
 
 <script type="module">
-import { Kaleidoscope, verdict } from './js/kaleidoscope.js';
-import { nbody } from './js/nbody.js';
+import { vacuumView } from './js/vacuum.js';
+import { threeBody } from './js/threebody.js';
 import { pendulum } from './js/pendulum.js';
-import { trilemma } from './js/trilemma.js';
-import { trombone } from './js/trombone.js';
-
-const $ = s => document.querySelector(s), tall = matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
-const scope = new Kaleidoscope($('#scope'), {
-  angle: 45, dir: -62,
-  layout: (w, h) => tall.matches ? { x: w / 2, y: h * 0.34, r: Math.hypot(w / 2, h * 0.34) * 1.04 } : { x: w * 0.64, y: h / 2, r: Math.hypot(w * 0.36, h / 2) * 1.1 }
-});
-const angle = $('#angle');
-const tell = () => { const v = verdict(+angle.value); $('#deg').textContent = angle.value; $('#verdict').textContent = v.text; $('#verdict').classList.toggle('seam', !v.closes); scope.set('angle', +angle.value); };
-angle.addEventListener('input', tell); tell();
-$('#out').onclick = e => { const on = scope.outTo < 0.5; scope.set('outTo', on ? 1 : 0); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Put the mirrors back' : 'Take the mirrors out'; };
-const views = { siena: { fx: .5, fy: .56 }, florence: { fx: .5, fy: .5 }, rome: { fx: .55, fy: .55 }, paris: { fx: .5, fy: .42 } };
-const look = name => { document.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === name)); scope.show(name && `img/tube/${name}.jpg`, views[name]); };
-document.querySelectorAll('[data-look]').forEach(b => b.onclick = () => look(b.dataset.look));
-document.querySelectorAll('[data-tube]').forEach(b => b.onclick = () => { look(b.dataset.tube); scrollTo({ top: 0 }); });
-
-nbody($('.gravity')); pendulum($('.bessel')); trilemma($('.talk')); trombone($('.brass'));
+const $ = id => document.getElementById(id), small = innerWidth <= 820;
+function pausable(id, sim) {
+  if (!sim) return; const line = document.querySelector(`[data-for=${id}]`), b = line.querySelector('button'), word = () => b.textContent = b.textContent.replace(/pause|play/i, m => m[0] === m[0].toUpperCase() ? (sim.paused ? 'Play' : 'Pause') : (sim.paused ? 'play' : 'pause'));
+  line.hidden = false; word(); b.onclick = () => { sim.toggle(); word(); };
+}
+const sims = window.sims = {};
+pausable('stars', sims.stars = threeBody($('stars'), { ink: ['#ff9d66', '#62aef5', '#f1efe8'], alpha: .16, fade: .1, cx: small ? .5 : .67,
+  scenes: [{ m: [3, 4, 5], start: [[1, 3], [-2, -1], [1, -1]], nudge: .0012, w: small ? 5.8 : 9.8, h: 6.7, x: 0, y: .42, rate: 2.3, end: 30, still: 18 }] }));
+pausable('swing', sims.swing = pendulum($('swing')));
+vacuumView($('vacuum'), { src: 'data/vacuum.bin', L: 24, T: 48, iso: .125, dens: 3, line: .8, speed: 1.6, start: 6 })
+  .then(v => { if (v) { $('vacuum').classList.add('on'); pausable('vacuum', sims.vacuum = v); } }).catch(() => {});   // the still behind it stays if anything fails
 </script>
 </body>
 </html>
