@@ -17,6 +17,5 @@ python3 -m http.server
 
 ## Credits
 
-The illustrations `img/looking-glass-eric-wang.jpg` and `img/contingent-realities-eric-wang.jpg` are by Eric Wang, for [OmniSci Magazine](https://www.omniscimag.com/). They are not covered by any licence here.
 
 Fonts are [Jost](https://indestructibletype.com/Jost.html) and [GFS Neohellenic](https://fonts.google.com/specimen/GFS+Neohellenic), both under the SIL Open Font License (copies in `fonts/`).
