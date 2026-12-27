@@ -40,7 +40,7 @@ export async function vacuumView(cv, o) {
   function slice(t) { const i = Math.floor(t), x = t - i, x2 = x * x, x3 = x2 * x, w = [(1 - 3 * x + 3 * x2 - x3) / 6, (4 - 6 * x2 + 3 * x3) / 6, 0, x3 / 6]; w[2] = 1 - w[0] - w[1] - w[3]; const s = [-1, 0, 1, 2].map(k => ((i + k) % T + T) % T * n3);
     for (let j = 0; j < n3; j++) buf[j] = w[0] * raw[s[0] + j] + w[1] * raw[s[1] + j] + w[2] * raw[s[2] + j] + w[3] * raw[s[3] + j] + .5; gl.bindTexture(gl.TEXTURE_3D, vol); gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, 0, L, L, L, gl.RED, gl.UNSIGNED_BYTE, buf); }
   const e = gl.createVertexArray(); gl.bindVertexArray(e); const hdr = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-  let F, W, H, D, q = o.quality || .8, yaw = .6, pitch = .32, time = o.start || 0, raf = 0, seen = true, down = null, last = 0, slow = 0, count = 0, paused = still;
+  let F, W, H, D, q = o.quality || .8, yaw = .6, pitch = .32, time = o.start || 0, raf = 0, seen = true, down = null, last = 0, slow = 0, crawl = 0, count = 0, paused = still;
   const target = (w, h) => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, hdr ? gl.RGBA16F : gl.RGBA8, w, h, 0, gl.RGBA, hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; };
   function size() { const r = cv.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(r.width * D); H = cv.height = Math.round(r.height * D); F && F.forEach(f => { gl.deleteTexture(f.t); gl.deleteFramebuffer(f.f); }); const w = Math.max(2, Math.round(W * q / Math.max(1, D * .75))), h = Math.max(2, Math.round(H * q / Math.max(1, D * .75))); F = [target(w, h), target(w >> 2, h >> 2), target(w >> 2, h >> 2)]; }
   function draw() {
@@ -50,6 +50,7 @@ export async function vacuumView(cv, o) {
     gl.useProgram(blur.p); gl.uniform1i(blur.t, 0); gl.viewport(0, 0, F[1].w, F[1].h); gl.bindFramebuffer(gl.FRAMEBUFFER, F[1].f); gl.bindTexture(gl.TEXTURE_2D, F[0].t); gl.uniform2f(blur.d, 1.4 / F[1].w, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, F[2].f); gl.bindTexture(gl.TEXTURE_2D, F[1].t); gl.uniform2f(blur.d, 0, 1.4 / F[1].h); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(show.p); gl.uniform1i(show.t, 0); gl.uniform1i(show.b, 1); gl.bindTexture(gl.TEXTURE_2D, F[0].t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, F[2].t); gl.activeTexture(gl.TEXTURE0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function tick(now) { raf = 0; if (!seen || paused) return; const gap = (now - last) / 1000; last = now; const dt = Math.min(.05, gap || .016); time += dt * (o.speed || 5); if (!down) yaw += dt * .07; draw();
+    if (gap > .4 && seen) { if (++crawl > 3) { paused = true; cv.dispatchEvent(new Event('halt')); } } else crawl = 0;   // no graphics card: leave it as a still
     if (++count > 20 && gap < .5) { slow = slow * .93 + gap * .07; if (count % 40 == 0 && slow > .026 && q > .35) { q *= .8; size(); slow = 0; count = 21; } } raf = requestAnimationFrame(tick); }
   const go = () => { if (!raf && !paused) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   cv.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; cv.setPointerCapture(ev.pointerId); });
@@ -58,5 +59,5 @@ export async function vacuumView(cv, o) {
   size(); draw(); go();
   const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width * D - W) > 2 || Math.abs(r.height * D - H) > 2) { size(); draw(); } }); ro.observe(cv);
   const io = new IntersectionObserver(x => { seen = x[0].isIntersecting; if (seen) go(); }); io.observe(cv);
-  return { get paused() { return paused; }, toggle() { paused = !paused; go(); }, at(t, y, p) { cancelAnimationFrame(raf); raf = 1; time = t; if (y != null) yaw = y; if (p != null) pitch = p; draw(); } };
+  return { get paused() { return paused; }, toggle() { paused = !paused; crawl = -1e9; go(); }, at(t, y, p) { cancelAnimationFrame(raf); raf = 1; time = t; if (y != null) yaw = y; if (p != null) pitch = p; draw(); } };
 }
